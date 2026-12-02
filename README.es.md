@@ -16,9 +16,8 @@ Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y la escribí en 2026.
 
 ## Instalación
 
-El APK firmado de cada versión está en las versiones publicadas, en
-[GitHub](https://github.com/nivaca/py-words-android/releases) y en
-[Codeberg](https://codeberg.org/nivaca/py-words-android/releases).
+El APK firmado de cada versión está en las
+[versiones publicadas en GitHub](https://github.com/nivaca/py-words-android/releases).
 
 [![Get it on Obtainium](docs/img/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nivaca.pywords%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnivaca%2Fpy-words-android%22%2C%22author%22%3A%22nivaca%22%2C%22name%22%3A%22py-words%22%7D)
 
@@ -98,7 +97,7 @@ Mueve el submódulo a la etiqueta más nueva de py-words (o a la de `--tag`), su
 `versionCode` y `versionName` (de 2.2 a 2.3), escribe la versión nueva de py-words en los
 README, los registros de cambios y `docs/`, y compila el APK firmado; si la compilación
 falla, deshace esos cambios. Luego confirma (`vVERSIÓN: py-words X.YY`), firma la etiqueta,
-sube `main` y la etiqueta a `origin` (GitHub y Codeberg) y crea la versión en cada forja, con
+sube `main` y la etiqueta a `origin` (GitHub) y crea allí la versión, con
 el APK, `SHA256SUMS`, sus `.asc` y la clave pública. Antes de etiquetar o subir nada,
 comprueba las firmas del APK y de `SHA256SUMS` como lo haría un usuario, en un `GNUPGHOME`
 temporal que solo tiene la clave pública, y la firma de la etiqueta; si una falla, no publica
@@ -108,7 +107,7 @@ tienen una sección `## Sin publicar`, publica solos esos cambios de la app, con
 py-words. A una versión ya publicada a la que le falte un archivo (como a la 2.5 le faltaba
 `SHA256SUMS`) se lo añade, si los que tiene son los de `dist/`. Pregunta antes de cambiar nada;
 `--dry-run` solo dice qué haría, y `--only-if-changed` no hace nada si, de lo que la app
-lleva, solo cambió el número de la versión. Necesita `gh`, `tea`, `gpg`, `main` sin cambios
+lleva, solo cambió el número de la versión. Necesita `gh`, `gpg`, `main` sin cambios
 por confirmar y las claves de `keystore.properties`. Si se detiene después de confirmar,
 correrlo de nuevo publica lo que falte.
 

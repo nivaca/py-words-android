@@ -16,9 +16,8 @@ I am Nicolas Vaughan (<nicolasvaughan@proton.me>), and I wrote it in 2026.
 
 ## Installing
 
-The signed APK of each version is in the releases, on
-[GitHub](https://github.com/nivaca/py-words-android/releases) and
-[Codeberg](https://codeberg.org/nivaca/py-words-android/releases).
+The signed APK of each version is in the
+[releases on GitHub](https://github.com/nivaca/py-words-android/releases).
 
 [![Get it on Obtainium](docs/img/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nivaca.pywords%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnivaca%2Fpy-words-android%22%2C%22author%22%3A%22nivaca%22%2C%22name%22%3A%22py-words%22%7D)
 
@@ -97,7 +96,7 @@ It moves the submodule to the newest tag of py-words (or to `--tag`), raises `ve
 and `versionName` (2.2 to 2.3), writes the new version of py-words in the READMEs, the
 changelogs and `docs/`, and builds the signed APK; if the build fails, it undoes those
 changes. Then it commits (`vVERSION: py-words X.YY`), signs the tag, pushes `main` and the
-tag to `origin` (GitHub and Codeberg), and makes the release on each forge with the APK,
+tag to `origin` (GitHub), and makes the release there with the APK,
 `SHA256SUMS`, their `.asc` and the public key. Before it tags or pushes anything, it checks
 the signatures of the APK and of `SHA256SUMS` as a user would, in a temporary `GNUPGHOME`
 with only the public key, and the signature of the tag; if one fails, nothing is published.
@@ -107,7 +106,7 @@ section, it releases those changes of the app alone, with the same py-words. A r
 already made that lacks a file (as 2.5 lacked `SHA256SUMS`) gets it, if the files it has
 are those in `dist/`. It asks before changing anything; `--dry-run` only
 says what it would do, and `--only-if-changed` does nothing when, of what the app carries,
-only the number of the version changed. It needs `gh`, `tea`, `gpg`, a clean `main` and the
+only the number of the version changed. It needs `gh`, `gpg`, a clean `main` and the
 signing keys of `keystore.properties`. If it stops after the commit, running it again
 publishes what is missing.
 

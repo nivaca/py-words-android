@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Pone en la app la versión más nueva de py-words y publica la versión
-de la app que la lleva, en GitHub (con gh) y en Codeberg (con tea).
+de la app que la lleva, en GitHub (con gh).
 
     python3 tools/update-py-words.py [--tag vX.YY] [--only-if-changed]
                                      [--dry-run] [--yes]
@@ -9,7 +9,7 @@ de la app que la lleva, en GitHub (con gh) y en Codeberg (con tea).
 En orden:
 
 1. comprueba que el repositorio esté en main, sin nada por confirmar, que
-   gh, tea y gpg estén instalados y que keystore.properties nombre la clave
+   gh y gpg estén instalados y que keystore.properties nombre la clave
    de firma del APK y la de gpg (gpgKey);
 2. trae las etiquetas de py-words y elige la más nueva (o la de --tag).  Si
    el submódulo ya está en ella y los registros de cambios tienen una
@@ -34,16 +34,14 @@ En orden:
    GNUPGHOME temporal que solo tiene la clave pública que se publica.  Si
    una no se comprueba, se detiene.  Luego pone la etiqueta firmada
    vVERSIÓN, la comprueba con git tag --verify en otro GNUPGHOME temporal
-   con solo esa clave, y sube main y la etiqueta a origin (que sube a
-   GitHub y a Codeberg);
-7. crea la versión en cada forja, con el APK, SHA256SUMS, sus firmas y la
-   clave pública.  A una versión ya publicada le añade los archivos que le
-   falten en cualquiera de las dos forjas (así recibió la 2.5 su
-   SHA256SUMS), siempre que los que ya tiene en GitHub sean los mismos que
-   hay en dist/.  Al final pone el APK nuevo en el repositorio de F-Droid
-   propio y lo publica (../fdroid-repo/tools/update.py --publish), si ese
-   proyecto está junto a este; si falla, solo avisa, porque la versión ya
-   está publicada.
+   con solo esa clave, y sube main y la etiqueta a origin (GitHub);
+7. crea allí la versión, con el APK, SHA256SUMS, sus firmas y la clave
+   pública.  A una versión ya publicada le añade los archivos que le falten
+   (así recibió la 2.5 su SHA256SUMS), siempre que los que ya tiene sean
+   los mismos que hay en dist/.  Al final pone el APK nuevo en el
+   repositorio de F-Droid propio y lo publica
+   (../fdroid-repo/tools/update.py --publish), si ese proyecto está junto
+   a este; si falla, solo avisa, porque la versión ya está publicada.
 
 Antes del paso 4 muestra lo que va a hacer y pregunta; con --yes no
 pregunta, y con --dry-run solo lo muestra.  Si algo falla después del
@@ -73,13 +71,12 @@ GRADLE = os.path.join('app', 'build.gradle.kts')
 SIGNING_KEY = 'py-words-signing-key.asc'
 BRANCH = 'main'
 SUMS = os.path.join('dist', 'SHA256SUMS')
-TEA_LOGIN = 'codeberg'
 # The own F-Droid repository, next to this project: after each release it
 # gets the new APK (its tools/update.py checks it and publishes the site).
 FDROID_REPO = os.path.join(os.path.dirname(ROOT), 'fdroid-repo')
 
 DESCRIPTION = ('Put the newest py-words in the app, and release the version '
-               'of the app that carries it on GitHub and Codeberg.')
+               'of the app that carries it on GitHub.')
 
 # Lo que la compilación copia del submódulo (véase copyPyWords en
 # app/build.gradle.kts): solo esto cuenta como cambio para --only-if-changed.
@@ -192,7 +189,7 @@ class Update:
     # Comprobaciones -----------------------------------------------------
 
     def check(self):
-        for tool in ('git', 'gh', 'tea', 'gpg'):
+        for tool in ('git', 'gh', 'gpg'):
             if not shutil.which(tool):
                 sys.exit(f'update-py-words: {tool} is not installed')
         self.keys = keystore()
@@ -476,16 +473,6 @@ also carries Python (Python Software Foundation License) through Chaquopy \
             else:
                 run('gh', 'release', 'create', tag, *files, '--title', title,
                     '--notes-file', notes, '--verify-tag', capture=False)
-            repo = 'nivaca/py-words-android'
-            listed = run('tea', 'releases', 'ls', '--repo', repo, '--login',
-                         TEA_LOGIN, '--output', 'simple')
-            if re.search(rf'^{re.escape(tag)}\b', listed, re.MULTILINE):
-                self.add_missing_codeberg(tag, repo, files)
-            else:
-                assets = [a for f in files for a in ('--asset', f)]
-                run('tea', 'releases', 'create', '--repo', repo, '--login',
-                    TEA_LOGIN, '--tag', tag, '--title', title, '--note-file',
-                    notes, *assets, capture=False)
         finally:
             os.unlink(notes)
         print(f'\nReleased py-words for Android {name}, with py-words {new}.')
@@ -508,29 +495,6 @@ also carries Python (Python Software Foundation License) through Chaquopy \
             return
         run('gh', 'release', 'upload', tag, *missing, capture=False)
         print(f'GitHub: added to {tag}: '
-              + ', '.join(os.path.basename(f) for f in missing))
-
-    def codeberg_assets(self, tag: str) -> set | None:
-        """The names of the files of the release TAG on Codeberg, or None
-        if there is no such release."""
-        repo = 'nivaca/py-words-android'
-        listed = run('tea', 'releases', 'ls', '--repo', repo, '--login',
-                     TEA_LOGIN, '--output', 'simple')
-        if not re.search(rf'^{re.escape(tag)}\b', listed, re.MULTILINE):
-            return None
-        return set(re.findall(r'\S+', run(
-            'tea', 'releases', 'assets', 'ls', '--repo', repo, '--login',
-            TEA_LOGIN, '--output', 'simple', tag)))
-
-    def add_missing_codeberg(self, tag: str, repo: str, files: list[str]):
-        names = self.codeberg_assets(tag) or set()
-        missing = [f for f in files if os.path.basename(f) not in names]
-        if not missing:
-            print(f'Codeberg: {tag} is already released')
-            return
-        run('tea', 'releases', 'assets', 'create', '--repo', repo, '--login',
-            TEA_LOGIN, tag, *missing, capture=False)
-        print(f'Codeberg: added to {tag}: '
               + ', '.join(os.path.basename(f) for f in missing))
 
     # Todo ---------------------------------------------------------------
@@ -560,19 +524,14 @@ also carries Python (Python Software Foundation License) through Chaquopy \
         if ok('gh', 'release', 'view', f'v{name}'):
             have = run('gh', 'release', 'view', f'v{name}', '--json',
                        'assets', '--jq', '.assets[].name').split()
-            # También Codeberg: una subida pudo fallar allí sola.
-            codeberg = self.codeberg_assets(f'v{name}')
-            if codeberg is not None and all(
-                    os.path.basename(f) in have and
-                    os.path.basename(f) in codeberg
-                    for f in self.files(name)):
+            if all(os.path.basename(f) in have for f in self.files(name)):
                 print(f'The app already carries py-words {current[1:]}, and '
                       f'v{name} is released.')
                 return
             if not os.path.isfile(os.path.join(ROOT, self.files(name)[0])):
                 sys.exit(f'update-py-words: v{name} lacks files, and there is '
                          f'no {self.files(name)[0]} to make them from')
-            self.ask(f'v{name} is released, but not on both forges with all '
+            self.ask(f'v{name} is released, but not with all '
                      'its files (SHA256SUMS, perhaps): make what is missing, '
                      'sign it and add it.')
             self.publish(name, current[1:])
@@ -609,7 +568,7 @@ also carries Python (Python Software Foundation License) through Chaquopy \
             + (f'Files of the app that change: {len(changed)}.\n' if changed
                else 'Of what the app carries, only version.py changes.\n')
             + 'Build the signed APK, commit, tag, push to origin, and '
-            'release on GitHub and Codeberg.')
+            'release on GitHub.')
         self.edit(current, target, code, name, same)
         if not self.build():
             self.undo(current)
@@ -632,7 +591,7 @@ also carries Python (Python Software Foundation License) through Chaquopy \
             f'py-words stays at {current[1:]}; the app {name} (versionCode '
             f'{code}) releases the "Unreleased" changes of the changelogs.\n'
             'Build the signed APK, commit, tag, push to origin, and '
-            'release on GitHub and Codeberg.')
+            'release on GitHub.')
         self.edit_app(code, name)
         if not self.build():
             self.undo(current)
