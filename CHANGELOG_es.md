@@ -4,6 +4,11 @@ Los cambios de py-words para Android. El código está en
 [GitHub](https://github.com/nivaca/py-words-android) y en
 [Codeberg](https://codeberg.org/nivaca/py-words-android).
 
+## 2.12 — 2026-12-02
+
+- py-words 3.36, en lugar de la 3.35 ([sus
+  cambios](https://github.com/nivaca/py-words/blob/main/CHANGELOG_es.md)).
+
 ## 2.11 — 2026-11-28
 
 - py-words 3.35, en lugar de la 3.34 ([sus
