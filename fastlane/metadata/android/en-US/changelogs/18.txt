@@ -1,0 +1,1 @@
+• py-words 3.40, in place of 3.39 (its changes). The dictionary and its page are the same as in 3.39; only the number of the version changed.
