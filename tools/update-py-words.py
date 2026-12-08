@@ -88,6 +88,11 @@ NOT_BUNDLED = re.compile(r'^(words_gui|words_tui|words_edit_gui|gui_.*|tui)'
 CHANGELOG_URL = 'https://github.com/nivaca/py-words/blob/main/'
 
 
+#  Quien firma la etiqueta lleva el correo de la clave, para que
+#  GitHub la muestre como verificada (no cambia el de los commits)
+TAGGER = ('-c', 'user.email=nicolasvaughan@proton.me')
+
+
 def run(*command, check=True, capture=True, cwd=ROOT) -> str:
     out = subprocess.run(command, cwd=cwd, text=True,
                          capture_output=capture)
@@ -456,7 +461,7 @@ also carries Python (Python Software Foundation License) through Chaquopy \
                 sys.exit(f'update-py-words: there is no {f}')
         if not ok('git', 'rev-parse', '--verify', '--quiet',
                   f'refs/tags/{tag}'):
-            run('git', 'tag', '--sign', '--local-user', self.keys['gpgKey'],
+            run('git', *TAGGER, 'tag', '--sign', '--local-user', self.keys['gpgKey'],
                 '--message', f'py-words for Android {name}', tag,
                 capture=False)
         self.verify_tag(tag)
