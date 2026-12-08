@@ -4,6 +4,13 @@ Los cambios de py-words para Android. El código está en
 [GitHub](https://github.com/nivaca/py-words-android) y en
 [Codeberg](https://codeberg.org/nivaca/py-words-android).
 
+## Sin publicar
+
+- El guion de publicación (`tools/update-py-words.py`) pone la etiqueta
+  con nicolasvaughan@proton.me, la dirección de la clave de firma, como la
+  de quien etiqueta, para que GitHub la muestre como verificada; los
+  commits conservan la suya.
+
 ## 2.17 — 2026-12-04
 
 - py-words 3.41, en lugar de la 3.40 ([sus
