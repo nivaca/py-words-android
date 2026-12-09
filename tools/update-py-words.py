@@ -90,7 +90,7 @@ CHANGELOG_URL = 'https://github.com/nivaca/py-words/blob/main/'
 
 #  Quien firma la etiqueta lleva el correo de la clave, para que
 #  GitHub la muestre como verificada (no cambia el de los commits)
-TAGGER = ('-c', 'user.email=nicolasvaughan@proton.me')
+TAGGER = ('-c', 'user.email=nivaca@fastmail.com')
 
 
 def run(*command, check=True, capture=True, cwd=ROOT) -> str:
