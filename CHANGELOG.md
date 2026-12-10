@@ -4,8 +4,10 @@ All notable changes to py-words for Android. The source is on
 [GitHub](https://github.com/nivaca/py-words-android) and
 [Codeberg](https://codeberg.org/nivaca/py-words-android).
 
-## Unreleased
+## 2.18 — 2026-12-10
 
+- py-words 3.42, in place of 3.41 ([its
+  changes](https://github.com/nivaca/py-words/blob/main/CHANGELOG.md)).
 - The release script (`tools/update-py-words.py`) makes the tag with
   nicolasvaughan@proton.me, the address of the signing key, as the
   tagger's, so that GitHub shows the tag as verified; the commits keep
