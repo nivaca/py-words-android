@@ -3,7 +3,7 @@
 All notable changes to py-words for Android. The releases are on
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
-## Unreleased
+## 2.25 — 2026-12-27
 
 - **Zenodo:** the source of each release is deposited on Zenodo, with a
   DOI for each version under the concept DOI
