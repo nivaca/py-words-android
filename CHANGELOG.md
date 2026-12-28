@@ -20,6 +20,8 @@ All notable changes to py-words for Android. The releases are on
   with both its identities (`nivaca@fastmail.com` first, and
   `nicolasvaughan@proton.me`); until 2.24 it was
   `py-words-signing-key.asc`.
+- The fourth screenshot of the store and the READMEs shows the Settings
+  dialog, in place of the menu of sources that 2.5 removed.
 - Curly quotes (“ ”) instead of angle ones in the Spanish texts and in
   `tools/update-py-words.py`; the header of the changelogs points to the
   releases on GitHub only.

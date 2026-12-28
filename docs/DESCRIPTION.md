@@ -291,7 +291,9 @@ its signature, which the F-Droid repository takes from there. And the public key
 only the identity `nivaca@fastmail.com`, is now `GPG-KEY-py-words-android.asc`, as in the
 other apps, with the second identity `nicolasvaughan@proton.me` as well; it is the same key,
 so the old signatures still verify. The Spanish texts lost their angle quotes for curly
-ones.
+ones. And the fourth screenshot of the store, which still showed the menu of sources
+removed in 2.5, I took again on the phone: the Settings dialog over a search of
+*amicorum*, with the meanings in Spanish.
 
 Testing
 -------

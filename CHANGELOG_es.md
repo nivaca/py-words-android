@@ -20,6 +20,8 @@ Los cambios notables de py-words para Android. Las versiones están en
   clave con sus dos identidades (`nivaca@fastmail.com` primero, y
   `nicolasvaughan@proton.me`); hasta la 2.24 era
   `py-words-signing-key.asc`.
+- La cuarta captura de la tienda y de los README muestra el diálogo de
+  Ajustes, en lugar del menú de las fuentes que la 2.5 quitó.
 - Comillas inglesas (“ ”) en lugar de las angulares en los textos en
   español y en `tools/update-py-words.py`; el encabezado de los registros
   de cambios apunta solo a las versiones de GitHub.
