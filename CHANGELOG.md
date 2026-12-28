@@ -3,6 +3,12 @@
 All notable changes to py-words for Android. The releases are on
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
+## Unreleased
+
+- The public key, `GPG-KEY-py-words-android.asc`, and the tags of the
+  releases carry only nicolasvaughan@proton.me. The key is the same one, and
+  the earlier signatures are still valid.
+
 ## 2.25 — 2026-12-27
 
 - **Zenodo:** the source of each release is deposited on Zenodo, with a
@@ -16,10 +22,8 @@ All notable changes to py-words for Android. The releases are on
 - `SHA256SUMS` and its signature are made in `build/release/`, and the
   deposit in `build/zenodo/`; both are deleted after the release, so
   `dist/` keeps only the APK and its signature.
-- The public key is now `GPG-KEY-py-words-android.asc`, the same key
-  with both its identities (`nivaca@fastmail.com` first, and
-  `nicolasvaughan@proton.me`); until 2.24 it was
-  `py-words-signing-key.asc`.
+- The public key is now `GPG-KEY-py-words-android.asc`, the same key; until
+  2.24 it was `py-words-signing-key.asc`.
 - The fourth screenshot of the store and the READMEs shows the Settings
   dialog, in place of the menu of sources that 2.5 removed.
 - Curly quotes (“ ”) instead of angle ones in the Spanish texts and in

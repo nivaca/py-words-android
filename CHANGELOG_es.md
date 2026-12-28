@@ -3,6 +3,12 @@
 Los cambios notables de py-words para Android. Las versiones están en
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
+## Sin publicar
+
+- La clave pública, `GPG-KEY-py-words-android.asc`, y las etiquetas de las
+  versiones llevan solo nicolasvaughan@proton.me. La clave es la misma, y
+  las firmas anteriores siguen siendo válidas.
+
 ## 2.25 — 2026-12-27
 
 - **Zenodo:** el código de cada versión se deposita en Zenodo, con un
@@ -16,10 +22,8 @@ Los cambios notables de py-words para Android. Las versiones están en
 - `SHA256SUMS` y su firma se hacen en `build/release/`, y el depósito en
   `build/zenodo/`; los dos se borran después de publicar, así que en
   `dist/` quedan solo el APK y su firma.
-- La clave pública es ahora `GPG-KEY-py-words-android.asc`, la misma
-  clave con sus dos identidades (`nivaca@fastmail.com` primero, y
-  `nicolasvaughan@proton.me`); hasta la 2.24 era
-  `py-words-signing-key.asc`.
+- La clave pública es ahora `GPG-KEY-py-words-android.asc`, la misma clave;
+  hasta la 2.24 era `py-words-signing-key.asc`.
 - La cuarta captura de la tienda y de los README muestra el diálogo de
   Ajustes, en lugar del menú de las fuentes que la 2.5 quitó.
 - Comillas inglesas (“ ”) en lugar de las angulares en los textos en

@@ -287,10 +287,9 @@ finished the same draft. The concept DOI, 10.5281/zenodo.25703075, is in the REA
 Two smaller changes came with it. `dist/` kept `SHA256SUMS` and its signature after each
 release, though GitHub has them; now they are made in `build/release/`, the deposit in
 `build/zenodo/`, and both folders are deleted at the end, so `dist/` keeps only the APK and
-its signature, which the F-Droid repository takes from there. And the public key, which had
-only the identity `nivaca@fastmail.com`, is now `GPG-KEY-py-words-android.asc`, as in the
-other apps, with the second identity `nicolasvaughan@proton.me` as well; it is the same key,
-so the old signatures still verify. The Spanish texts lost their angle quotes for curly
+its signature, which the F-Droid repository takes from there. And the public key is now
+`GPG-KEY-py-words-android.asc`, as in the other apps, with nicolasvaughan@proton.me as its
+only address; it is the same key, so the old signatures still verify. The Spanish texts lost their angle quotes for curly
 ones. And the fourth screenshot of the store, which still showed the menu of sources
 removed in 2.5, I took again on the phone: the Settings dialog over a search of
 *amicorum*, with the meanings in Spanish.
