@@ -1,4 +1,4 @@
-# py-words para Android 2.23: descripción
+# py-words para Android 2.24: descripción
 
 *[Read in English](DESCRIPTION.md)*
 
