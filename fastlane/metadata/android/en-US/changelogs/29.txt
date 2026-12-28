@@ -1,0 +1,2 @@
+• py-words 3.49, in place of 3.48 (its changes).
+• The notes that tools/update-py-words.py writes for a release give the new address of the F-Droid repository (those of 2.26 still had the old one on Codeberg, and were corrected by hand).
