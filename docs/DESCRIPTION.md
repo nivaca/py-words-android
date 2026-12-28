@@ -13,7 +13,7 @@ working. Version 1.0 only showed the site; version 2.0 added the copy on the pho
 From 2.3 on, each release of py-words brings a new version of the app, made by a script;
 after 2.4 the choice of the site left the menu for the settings, and after 2.23 the cookie
 window of the site left the app, and the search box began in lower case. Here I explain how
-it was made, in eleven stages.
+it was made, in twelve stages.
 
 py-words for Android is free software, under the GNU General Public License, version 3 or
 later. It uses the Android framework, the Kotlin standard library (under the Apache License
@@ -266,6 +266,33 @@ has `autofocus`, and a keyboard reads the attribute when the field gets the focu
 field that already has it is blurred and focused again. Shift still gives a capital, for
 whoever wants one.
 
+12. Zenodo, and less in dist/
+-----------------------------
+
+All my public projects keep the source of each version on Zenodo, with a DOI, and this one
+did not yet. I took `tools/zenodo.py` from Wiktionary Reader as it is, with its 28 tests,
+and wrote `.zenodo.json` with the metadata: the author with ORCID and affiliation, the
+license, the keywords and the three languages (English, Spanish and Latin). The deposit is
+only the source of the tag, as a `.zip` made by `git archive`, with its signature,
+`SHA256SUMS` with its signature, and the public key; the APK stays on GitHub. The `.zip`
+does not carry the contents of the `py-words/` submodule, which `git archive` leaves out,
+and that is right, since py-words is deposited on its own. `tools/update-py-words.py` now
+checks that there is a token before it builds, collects the deposit after the tag is
+verified and before anything is pushed, and uploads it after the GitHub release, so the
+order is GitHub, then Zenodo, then the F-Droid repository. `--zenodo-draft` leaves the
+deposit as a draft, and `--no-zenodo` leaves it out. I deposited 2.24 by hand, the first
+version there; Zenodo answered the upload of the `.zip` with a 504, and `upload --resume`
+finished the same draft. The concept DOI, 10.5281/zenodo.25703075, is in the READMEs.
+
+Two smaller changes came with it. `dist/` kept `SHA256SUMS` and its signature after each
+release, though GitHub has them; now they are made in `build/release/`, the deposit in
+`build/zenodo/`, and both folders are deleted at the end, so `dist/` keeps only the APK and
+its signature, which the F-Droid repository takes from there. And the public key, which had
+only the identity `nivaca@fastmail.com`, is now `GPG-KEY-py-words-android.asc`, as in the
+other apps, with the second identity `nicolasvaughan@proton.me` as well; it is the same key,
+so the old signatures still verify. The Spanish texts lost their angle quotes for curly
+ones.
+
 Testing
 -------
 
@@ -320,7 +347,14 @@ For the lower case, the same emulator with the web page: with 2.23, a touch on t
 box brought up the keyboard with Shift on, in capitals; with the change, in lower case.
 Typing *a*, *m*, then Shift and *a* gave "amA".
 
+The 28 tests of `tools/zenodo.py` pass (`python3 -m unittest tests/test_zenodo.py`). For the
+deposit of 2.24, `collect` made the five files and checked the signatures with only the
+published key, and `upload --dry-run` showed the metadata and the description drawn from
+the README; after publishing, the MD5 sums that Zenodo gives for the five files matched the
+local ones. The F-Droid repository, run without publishing, found the APK of 2.24 in
+`dist/` and its signature good with the renamed key.
+
 The project has 20 files under `app/` besides the build output: two Kotlin files of 458
 lines, one Python file of 45, 272 lines of XML in the manifest, the resources and the
-layout, and five PNG images of the icon. The build file of the app has 129 lines, and
-`tools/update-py-words.py`, 631.
+layout, and five PNG images of the icon. The build file of the app has 129 lines;
+`tools/update-py-words.py` has 733, `tools/zenodo.py` 938, and its tests, 618.

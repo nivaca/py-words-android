@@ -9,8 +9,9 @@ corre dentro de la app, sin internet: la app lleva una copia del programa y de s
 (ahora py-words 3.47) y un Python 3.13 para correrlo.
 
 En los ajustes de la app se puede elegir en su lugar la página web, el sitio
-<https://py-words.uniandes.edu.co>, que necesita internet. Las dos muestran la misma página,
-con las mismas búsquedas, resultados y ajustes; la app es solo una ventana para ella.
+de py-words en <https://py-words.uniandes.edu.co>, que necesita internet. Las dos muestran la
+misma página, con las mismas búsquedas, resultados y ajustes; la app es solo una ventana para
+ella.
 
 Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y la escribí en 2026.
 
@@ -27,6 +28,10 @@ Soy Nicolás Vaughan (<nicolasvaughan@proton.me>) y la escribí en 2026.
 
 El APK firmado de cada versión está en las
 [versiones publicadas en GitHub](https://github.com/nivaca/py-words-android/releases).
+
+El código de cada versión, desde la 2.24, se guarda también en Zenodo:
+[10.5281/zenodo.25703075](https://doi.org/10.5281/zenodo.25703075) (este DOI lleva
+siempre a la versión más nueva).
 
 [![Get it on Obtainium](docs/img/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nivaca.pywords%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnivaca%2Fpy-words-android%22%2C%22author%22%3A%22nivaca%22%2C%22name%22%3A%22py-words%22%7D)
 
@@ -47,7 +52,7 @@ la página <https://nivaca.codeberg.page/fdroid/> lo añade de un toque.
 - py-words a pantalla completa, bajo una barra fina que dice de dónde viene, en modo claro
   u oscuro según el sistema.
 - El menú (⋮): **Volver a cargar**, **Ajustes** y, con la página web, **Abrir en el
-  navegador**. En **Ajustes**, «Usar la página web» cambia de fuente; se conserva la
+  navegador**. En **Ajustes**, “Usar la página web” cambia de fuente; se conserva la
   búsqueda que hay en pantalla.
 - En el teléfono, el diccionario carga en unos segundos la primera vez (se desempaca y se
   hace su caché), y más rápido después. Solo Logeion, una fuente en la que py-words puede
@@ -99,7 +104,8 @@ La app lleva una copia fija de py-words, así que cada py-words nuevo pide una v
 de la app. `tools/update-py-words.py` la hace y la publica:
 
 ```sh
-python3 tools/update-py-words.py [--tag vX.YY] [--only-if-changed] [--dry-run] [--yes]
+python3 tools/update-py-words.py [--tag vX.YY] [--only-if-changed]
+                                 [--zenodo-draft | --no-zenodo] [--dry-run] [--yes]
 ```
 
 Mueve el submódulo a la etiqueta más nueva de py-words (o a la de `--tag`), sube
@@ -110,11 +116,20 @@ sube `main` y la etiqueta a `origin` (GitHub) y crea allí la versión, con
 el APK, `SHA256SUMS`, sus `.asc` y la clave pública. Antes de etiquetar o subir nada,
 comprueba las firmas del APK y de `SHA256SUMS` como lo haría un usuario, en un `GNUPGHOME`
 temporal que solo tiene la clave pública, y la firma de la etiqueta; si una falla, no publica
-nada. Las notas salen del registro de cambios, donde lo que esté bajo `## Sin publicar` pasa
+nada. `SHA256SUMS` y su firma se hacen en `build/release/`, no en `dist/`. Después de GitHub
+deposita en Zenodo el código de la etiqueta, con `tools/zenodo.py`: un `.zip` hecho por `git
+archive` (sin el contenido del submódulo `py-words/`, que py-words deposita aparte), su
+firma, `SHA256SUMS` con la suya y la clave pública, comprobados antes con solo esa clave;
+cada versión recibe un DOI bajo el mismo DOI de concepto. Con `--zenodo-draft` el depósito
+queda como borrador, y con `--no-zenodo` no se sube; el token sale de `$ZENODO_TOKEN` o del
+llavero (`tools/zenodo.py check-token`). Luego pone el APK en el repositorio de F-Droid y,
+al final, borra `build/release/` y `build/zenodo/`, porque GitHub y Zenodo ya tienen esos
+archivos; en `dist/` quedan solo el APK y su firma, que el repositorio de F-Droid toma de
+allí. Las notas salen del registro de cambios, donde lo que esté bajo `## Sin publicar` pasa
 a la entrada nueva. Si py-words no tiene una etiqueta más nueva pero los registros de cambios
 tienen una sección `## Sin publicar`, publica solos esos cambios de la app, con el mismo
 py-words. A una versión ya publicada a la que le falte un archivo (como a la 2.5 le faltaba
-`SHA256SUMS`) se lo añade, si los que tiene son los de `dist/`. Pregunta antes de cambiar nada;
+`SHA256SUMS`) se lo añade, si los que tiene son los de `dist/` y `build/release/`. Pregunta antes de cambiar nada;
 `--dry-run` solo dice qué haría, y `--only-if-changed` no hace nada si, de lo que la app
 lleva, solo cambió el número de la versión. Necesita `gh`, `gpg`, `main` sin cambios
 por confirmar y las claves de `keystore.properties`. Si se detiene después de confirmar,
@@ -135,12 +150,13 @@ release sale sin firmar y no se copia nada.
 Si `keystore.properties` tiene además `gpgKey`, la huella de una clave de gpg, la
 compilación firma también el APK con ella, en `dist/py-words-android-VERSIÓN.apk.asc`. Las
 versiones publicadas se firman con la clave que firma los paquetes de py-words, cuya clave
-pública es [py-words-signing-key.asc](py-words-signing-key.asc) (huella
-`8187 0643 CA22 1AF9 0C30  554E BE68 32CD 3599 4948`); sus etiquetas también van firmadas
-con ella. Para comprobar una descarga:
+pública es [GPG-KEY-py-words-android.asc](GPG-KEY-py-words-android.asc) (huella
+`8187 0643 CA22 1AF9 0C30  554E BE68 32CD 3599 4948`; hasta la 2.24 el archivo era
+`py-words-signing-key.asc`, con la misma clave); sus etiquetas también van firmadas con
+ella. Para comprobar una descarga:
 
 ```sh
-gpg --import py-words-signing-key.asc
+gpg --import GPG-KEY-py-words-android.asc
 gpg --verify py-words-android-VERSIÓN.apk.asc py-words-android-VERSIÓN.apk
 ```
 
@@ -163,7 +179,7 @@ su propia clave, así que su APK y el de las versiones publicadas aquí no se ac
 
 Las notas de cada versión las escribe el script de publicación, a partir de los registros
 de cambios (`tools/store_notes.py`). La app está también en mi propio repositorio de F-Droid
-(véase «Instalación»), que ofrece los mismos APK firmados de las versiones publicadas, así
+(véase “Instalación”), que ofrece los mismos APK firmados de las versiones publicadas, así
 que él, esas versiones y Obtainium sí se actualizan unos a otros; el script de publicación
 pone allí cada versión nueva. Su código es [nivaca/fdroid](https://codeberg.org/nivaca/fdroid),
 en Codeberg.

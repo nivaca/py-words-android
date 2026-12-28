@@ -3,6 +3,27 @@
 All notable changes to py-words for Android. The releases are on
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
+## Unreleased
+
+- **Zenodo:** the source of each release is deposited on Zenodo, with a
+  DOI for each version under the concept DOI
+  [10.5281/zenodo.25703075](https://doi.org/10.5281/zenodo.25703075);
+  2.24 was the first. `tools/zenodo.py` and `tests/test_zenodo.py` (28
+  tests) come from the other apps, and `.zenodo.json` holds the
+  metadata. `tools/update-py-words.py` collects the deposit before it
+  pushes anything and uploads it after the GitHub release, with
+  `--zenodo-draft` and `--no-zenodo`; it checks for the token first.
+- `SHA256SUMS` and its signature are made in `build/release/`, and the
+  deposit in `build/zenodo/`; both are deleted after the release, so
+  `dist/` keeps only the APK and its signature.
+- The public key is now `GPG-KEY-py-words-android.asc`, the same key
+  with both its identities (`nivaca@fastmail.com` first, and
+  `nicolasvaughan@proton.me`); until 2.24 it was
+  `py-words-signing-key.asc`.
+- Curly quotes (“ ”) instead of angle ones in the Spanish texts and in
+  `tools/update-py-words.py`; the header of the changelogs points to the
+  releases on GitHub only.
+
 ## 2.24 — 2026-12-27
 
 - The cookie consent window of the university (Usercentrics) no longer

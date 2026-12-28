@@ -3,6 +3,27 @@
 Los cambios notables de py-words para Android. Las versiones están en
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
+## Sin publicar
+
+- **Zenodo:** el código de cada versión se deposita en Zenodo, con un
+  DOI para cada una bajo el DOI de concepto
+  [10.5281/zenodo.25703075](https://doi.org/10.5281/zenodo.25703075); la
+  2.24 fue la primera. `tools/zenodo.py` y `tests/test_zenodo.py` (28
+  pruebas) vienen de las otras apps, y `.zenodo.json` guarda los
+  metadatos. `tools/update-py-words.py` reúne el depósito antes de subir
+  nada y lo sube después de la versión de GitHub, con `--zenodo-draft` y
+  `--no-zenodo`; primero comprueba que haya token.
+- `SHA256SUMS` y su firma se hacen en `build/release/`, y el depósito en
+  `build/zenodo/`; los dos se borran después de publicar, así que en
+  `dist/` quedan solo el APK y su firma.
+- La clave pública es ahora `GPG-KEY-py-words-android.asc`, la misma
+  clave con sus dos identidades (`nivaca@fastmail.com` primero, y
+  `nicolasvaughan@proton.me`); hasta la 2.24 era
+  `py-words-signing-key.asc`.
+- Comillas inglesas (“ ”) en lugar de las angulares en los textos en
+  español y en `tools/update-py-words.py`; el encabezado de los registros
+  de cambios apunta solo a las versiones de GitHub.
+
 ## 2.24 — 2026-12-27
 
 - La ventana de consentimiento de cookies de la universidad (Usercentrics)
@@ -118,17 +139,17 @@ Los cambios notables de py-words para Android. Las versiones están en
   etiqueta, y se detiene si alguna falla.
 - `tools/update-py-words.py` publica también cambios de la app solos,
   con el mismo py-words, cuando los registros de cambios tienen una
-  sección «Sin publicar» (la 2.5 fue la primera).
+  sección “Sin publicar” (la 2.5 fue la primera).
 
 ## 2.5 — 2026-11-23
 
 - El menú ya no elige entre la página web y el diccionario del teléfono:
   tiene **Volver a cargar**, **Ajustes** y, con la página web, **Abrir
   en el navegador**. La página web es ahora una opción de **Ajustes**
-  («Usar la página web…»), apagada si no se elige; el diccionario del
+  (“Usar la página web…”), apagada si no se elige; el diccionario del
   teléfono es siempre el de omisión.
 - Si se cambiaba a la página web mientras el diccionario del teléfono
-  aún cargaba, «Cargando el diccionario…» se quedaba sobre la página;
+  aún cargaba, “Cargando el diccionario…” se quedaba sobre la página;
   ya no.
 
 ## 2.4 — 2026-11-22
