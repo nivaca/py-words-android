@@ -1,8 +1,7 @@
 # Changelog
 
-All notable changes to py-words for Android. The source is on
-[GitHub](https://github.com/nivaca/py-words-android) and
-[Codeberg](https://codeberg.org/nivaca/py-words-android).
+All notable changes to py-words for Android. The releases are on
+[GitHub](https://github.com/nivaca/py-words-android/releases).
 
 ## Unreleased
 

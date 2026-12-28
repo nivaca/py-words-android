@@ -1,8 +1,7 @@
-# Cambios
+# Registro de cambios
 
-Los cambios de py-words para Android. El código está en
-[GitHub](https://github.com/nivaca/py-words-android) y en
-[Codeberg](https://codeberg.org/nivaca/py-words-android).
+Los cambios notables de py-words para Android. Las versiones están en
+[GitHub](https://github.com/nivaca/py-words-android/releases).
 
 ## Sin publicar
 
