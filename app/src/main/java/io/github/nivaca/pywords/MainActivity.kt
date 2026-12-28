@@ -300,6 +300,8 @@ class MainActivity : Activity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 progress.visibility = View.GONE
+                // El teclado no debe poner mayúscula al principio de una búsqueda.
+                if (isOurs(Uri.parse(url))) view.evaluateJavascript(LOWER_CASE, null)
                 if (!failed) error.visibility = View.GONE
                 if (forgetHistory) {
                     // Volver no debe saltar a la otra fuente.
@@ -392,6 +394,15 @@ class MainActivity : Activity() {
         const val MAX_QUERY = 500
         // Where the consent window of the site comes from (see words_web.py)
         val CONSENT_HOSTS = listOf("usercentrics.eu", "usercentrics.com")
+        // The text fields of the page start in lower case (Shift still gives
+        // a capital). A field that already has the focus is focused again,
+        // so that the keyboard reads the new attribute.
+        const val LOWER_CASE = """(function () {
+            for (const f of document.querySelectorAll('input[type=search], input[type=text], textarea')) {
+                f.setAttribute('autocapitalize', 'none');
+                if (f === document.activeElement) { f.blur(); f.focus(); }
+            }
+        })();"""
         private const val PREF_SOURCE = "source"
         private const val STATE_BASE = "base"
         private const val MENU_RELOAD = 1

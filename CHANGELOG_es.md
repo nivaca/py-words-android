@@ -10,6 +10,10 @@ Los cambios de py-words para Android. El código está en
   ya no aparece en la app, ni en el teléfono ni con la página web: el
   WebView responde a su script (`*.usercentrics.eu`, `*.usercentrics.com`)
   con un archivo vacío, en `shouldInterceptRequest`.
+- La casilla de búsqueda empieza en minúscula: el teclado ya no pone
+  mayúscula al principio de cada búsqueda (con la tecla de mayúsculas aún
+  se puede). Al cargar cada página, la app pone `autocapitalize="none"` en
+  sus campos de texto.
 
 ## 2.23 — 2026-12-17
 

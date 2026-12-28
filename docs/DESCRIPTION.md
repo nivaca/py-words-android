@@ -12,7 +12,8 @@ working. Version 1.0 only showed the site; version 2.0 added the copy on the pho
 2.1 made it the default source; 2.2 is only for ARM devices and has a listing for F-Droid.
 From 2.3 on, each release of py-words brings a new version of the app, made by a script;
 after 2.4 the choice of the site left the menu for the settings, and after 2.23 the cookie
-window of the site left the app. Here I explain how it was made, in ten stages.
+window of the site left the app, and the search box began in lower case. Here I explain how
+it was made, in eleven stages.
 
 py-words for Android is free software, under the GNU General Public License, version 3 or
 later. It uses the Android framework, the Kotlin standard library (under the Apache License
@@ -253,6 +254,18 @@ every request to `usercentrics.eu` or `usercentrics.com` (or any name under them
 empty script, in `shouldInterceptRequest`. The page loads that script with `async` and does
 not wait for it, so nothing else changes, in either source.
 
+11. Lower case in the search box
+--------------------------------
+
+Every search began with a capital letter: the keyboard of Android capitalizes the start of
+a text field unless the field says otherwise, and the search box of py-words does not say
+so. Latin forms are looked up in lower case, so the capital was only a thing to undo. The
+fix is again in the app, not in py-words: when a page of py-words has loaded, the app runs
+a short script that sets `autocapitalize="none"` on the text fields of the page. The box
+has `autofocus`, and a keyboard reads the attribute when the field gets the focus, so a
+field that already has it is blurred and focused again. Shift still gives a capital, for
+whoever wants one.
+
 Testing
 -------
 
@@ -303,7 +316,11 @@ window over the lower half of the page ("Información que recopilamos", with "Ac
 todo", "Denegar" and "Personalizar"); the APK with the change, after a clean install,
 showed the page without it, and a search (*amicorum*) gave its results as before.
 
-The project has 20 files under `app/` besides the build output: two Kotlin files of 447
+For the lower case, the same emulator with the web page: with 2.23, a touch on the search
+box brought up the keyboard with Shift on, in capitals; with the change, in lower case.
+Typing *a*, *m*, then Shift and *a* gave "amA".
+
+The project has 20 files under `app/` besides the build output: two Kotlin files of 458
 lines, one Python file of 45, 272 lines of XML in the manifest, the resources and the
 layout, and five PNG images of the icon. The build file of the app has 129 lines, and
 `tools/update-py-words.py`, 631.
