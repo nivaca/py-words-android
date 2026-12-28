@@ -3,12 +3,6 @@
 All notable changes to py-words for Android. The releases are on
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
-## Unreleased
-
-- The public key, `GPG-KEY-py-words-android.asc`, and the tags of the
-  releases carry only nicolasvaughan@proton.me. The key is the same one, and
-  the earlier signatures are still valid.
-
 ## 2.25 — 2026-12-27
 
 - **Zenodo:** the source of each release is deposited on Zenodo, with a
