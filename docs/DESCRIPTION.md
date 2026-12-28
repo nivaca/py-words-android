@@ -223,7 +223,8 @@ app to Obtainium in one touch; the link passes through Obtainium's own redirect 
 which has analytics, so the README says so and gives the address to add by hand.
 
 Then a repository of my own for F-Droid, `fdroid-repo`, a project next to the two apps and
-published on Codeberg Pages (<https://nivaca.codeberg.page/fdroid/repo>). It offers the
+published on Codeberg Pages (since 2.26 on GitHub Pages, at
+<https://nicolasvaughan.org/fdroid/repo>). It offers the
 same signed APKs as the releases, so the repository, the releases and Obtainium update one
 another; its script checks each APK against the release and its signatures before adding
 it. F-Droid's main repository builds from source and signs with its own key, and it does

@@ -50,7 +50,7 @@ Es el de py-words. Para el icono adaptable se quitó su fondo, que pasó a ser e
 
 ### Las notas de las tiendas y el repositorio de F-Droid
 
-Cada versión escribe sus notas para las tiendas (`fastlane/metadata/android/*/changelogs/VERSIONCODE.txt`) a partir del registro de cambios, con `tools/store_notes.py`: texto llano, una línea por punto, dentro de los 500 caracteres de F-Droid; hasta la 2.6 se habían quedado en la 2.2, y F-Droid no mostraba novedades. Al final de cada versión, `tools/update-py-words.py` pone el APK nuevo en el repositorio de F-Droid propio, `fdroid-repo` (https://nivaca.codeberg.page/fdroid/repo), con su `tools/update.py --publish`; si eso falla, solo avisa, porque la versión ya está publicada. Ese repositorio ofrece los mismos APK firmados de las versiones, así que él, las versiones y Obtainium se actualizan unos a otros.
+Cada versión escribe sus notas para las tiendas (`fastlane/metadata/android/*/changelogs/VERSIONCODE.txt`) a partir del registro de cambios, con `tools/store_notes.py`: texto llano, una línea por punto, dentro de los 500 caracteres de F-Droid; hasta la 2.6 se habían quedado en la 2.2, y F-Droid no mostraba novedades. Al final de cada versión, `tools/update-py-words.py` pone el APK nuevo en el repositorio de F-Droid propio, `fdroid-repo` (https://nicolasvaughan.org/fdroid/repo), con su `tools/update.py --publish`; si eso falla, solo avisa, porque la versión ya está publicada. Ese repositorio ofrece los mismos APK firmados de las versiones, así que él, las versiones y Obtainium se actualizan unos a otros.
 
 ## Validación
 
