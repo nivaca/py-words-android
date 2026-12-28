@@ -11,8 +11,8 @@ Wiktionary Reader app, made the same month, which gave it its build files and it
 working. Version 1.0 only showed the site; version 2.0 added the copy on the phone, and
 2.1 made it the default source; 2.2 is only for ARM devices and has a listing for F-Droid.
 From 2.3 on, each release of py-words brings a new version of the app, made by a script;
-after 2.4 the choice of the site left the menu for the settings. Here I explain how it was
-made, in nine stages.
+after 2.4 the choice of the site left the menu for the settings, and after 2.23 the cookie
+window of the site left the app. Here I explain how it was made, in ten stages.
 
 py-words for Android is free software, under the GNU General Public License, version 3 or
 later. It uses the Android framework, the Kotlin standard library (under the Apache License
@@ -236,6 +236,23 @@ to 2.6 were written the same way, afterwards. And at the end of a release it run
 repository's `tools/update.py --publish`, so that F-Droid users get the new version too;
 if that fails, it only warns, since the release is already made.
 
+10. No cookie window
+--------------------
+
+The site of py-words shows the cookie consent window that the Universidad de los Andes
+asked for, made by Usercentrics: a script from `app.usercentrics.eu` that covers half the
+screen until one answers. py-words puts it only in its public page, and the app runs that
+same public page on the phone, so the window came up there too, the first time and after
+every clearing of the cookies, although the copy on the phone saves nothing but the
+settings of py-words, in its own cookies, and sends nothing anywhere. With the web page it
+came up as on the site.
+
+In the app it has no place. I did not change py-words for it: that would need a new
+release of py-words, and the site would still send the window. Instead the WebView answers
+every request to `usercentrics.eu` or `usercentrics.com` (or any name under them) with an
+empty script, in `shouldInterceptRequest`. The page loads that script with `async` and does
+not wait for it, so nothing else changes, in either source.
+
 Testing
 -------
 
@@ -281,7 +298,12 @@ came back on the site with the option ticked; and turned it off, which brought b
 phone. The emulator is x86_64, where Python does not start, so the phone itself was not
 tried there.
 
-The project has 20 files under `app/` besides the build output: two Kotlin files of 434
+For the cookie window, the same emulator, with the web page: the APK of 2.23 showed the
+window over the lower half of the page ("Información que recopilamos", with "Aceptar
+todo", "Denegar" and "Personalizar"); the APK with the change, after a clean install,
+showed the page without it, and a search (*amicorum*) gave its results as before.
+
+The project has 20 files under `app/` besides the build output: two Kotlin files of 447
 lines, one Python file of 45, 272 lines of XML in the manifest, the resources and the
 layout, and five PNG images of the icon. The build file of the app has 129 lines, and
 `tools/update-py-words.py`, 631.

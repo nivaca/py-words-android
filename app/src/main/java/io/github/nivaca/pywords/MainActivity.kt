@@ -27,6 +27,7 @@ import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
@@ -37,6 +38,7 @@ import android.widget.TextView
 import android.widget.Toast
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
+import java.io.ByteArrayInputStream
 import java.net.URLEncoder
 
 class MainActivity : Activity() {
@@ -282,6 +284,15 @@ class MainActivity : Activity() {
                 return true
             }
 
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                // La ventana de cookies (Usercentrics) es del sitio público,
+                // no de la app: su script recibe un archivo vacío, en las dos
+                // fuentes, y la ventana no aparece.
+                val host = request.url.host?.lowercase() ?: return null
+                if (CONSENT_HOSTS.none { host == it || host.endsWith(".$it") }) return null
+                return WebResourceResponse("text/javascript", "utf-8", ByteArrayInputStream(ByteArray(0)))
+            }
+
             override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
                 failed = false
                 progress.visibility = View.VISIBLE
@@ -379,6 +390,8 @@ class MainActivity : Activity() {
         const val ONLINE = "https://$HOST"
         // Un texto más largo no es una búsqueda sino un párrafo pegado por error.
         const val MAX_QUERY = 500
+        // Where the consent window of the site comes from (see words_web.py)
+        val CONSENT_HOSTS = listOf("usercentrics.eu", "usercentrics.com")
         private const val PREF_SOURCE = "source"
         private const val STATE_BASE = "base"
         private const val MENU_RELOAD = 1

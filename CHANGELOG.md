@@ -4,6 +4,13 @@ All notable changes to py-words for Android. The source is on
 [GitHub](https://github.com/nivaca/py-words-android) and
 [Codeberg](https://codeberg.org/nivaca/py-words-android).
 
+## Unreleased
+
+- The cookie consent window of the university (Usercentrics) no longer
+  appears in the app, on the phone or with the web page: the WebView
+  answers its script (`*.usercentrics.eu`, `*.usercentrics.com`) with an
+  empty file, in `shouldInterceptRequest`.
+
 ## 2.23 — 2026-12-17
 
 - py-words 3.47, in place of 3.46 ([its
