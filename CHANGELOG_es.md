@@ -3,8 +3,10 @@
 Los cambios notables de py-words para Android. Las versiones están en
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
-## Sin publicar
+## 2.26 — 2026-12-28
 
+- py-words 3.48, en lugar de la 3.47 ([sus
+  cambios](https://github.com/nivaca/py-words/blob/main/CHANGELOG_es.md)).
 - El repositorio de F-Droid está ahora en
   `https://nicolasvaughan.org/fdroid/repo`, en GitHub Pages; la dirección
   anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay

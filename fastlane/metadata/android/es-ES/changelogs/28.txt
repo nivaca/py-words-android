@@ -1,0 +1,2 @@
+• py-words 3.48, en lugar de la 3.47 (sus cambios).
+• El repositorio de F-Droid está ahora en https://nicolasvaughan.org/fdroid/repo, en GitHub Pages; la dirección anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay que volver a añadirlo en F-Droid.
