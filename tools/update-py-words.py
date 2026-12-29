@@ -661,6 +661,27 @@ also carries Python (Python Software Foundation License) through Chaquopy \
         self.publish(name, current[1:])
 
 
+# tools/update.py del repositorio de F-Droid pide Python 3.14 o posterior;
+# este programa puede correr con el 3.13 de py-words (su release.py)
+FDROID_PYTHON = (3, 14)
+
+
+def fdroid_python() -> str | None:
+    """A Python that tools/update.py of the F-Droid repository accepts:
+    this one if it is new enough, or else the first of the system's."""
+    if sys.version_info >= FDROID_PYTHON:
+        return sys.executable
+    check = ('import sys; sys.exit(sys.version_info < '
+             f'{FDROID_PYTHON!r})')
+    for name in ('python3', 'python3.15', 'python3.14'):
+        path = shutil.which(name)
+        # (python3 can be the old one too: then try the others)
+        if path and subprocess.run([path, '-c', check],
+                                   capture_output=True).returncode == 0:
+            return path
+    return None
+
+
 def update_fdroid_repo():
     """Puts the new APK in the own F-Droid repository and publishes it, if
     that project is next to this one.  The release is already made, so a
@@ -670,8 +691,14 @@ def update_fdroid_repo():
         print(f'(There is no {FDROID_REPO}: the F-Droid repository is not '
               'updated.)')
         return
+    python = fdroid_python()
+    if python is None:
+        print('update-py-words: the release is made, but no Python 3.14 or '
+              'later was found, so the F-Droid repository is not updated; '
+              f'run python3 {script} --publish', file=sys.stderr)
+        return
     print('\nUpdating the F-Droid repository…', flush=True)
-    if subprocess.run([sys.executable, script, '--publish', '--yes'],
+    if subprocess.run([python, script, '--publish', '--yes'],
                       cwd=FDROID_REPO).returncode != 0:
         print('update-py-words: the release is made, but the F-Droid '
               f'repository is not updated; run python3 {script} --publish',

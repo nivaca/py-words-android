@@ -3,6 +3,14 @@
 Los cambios notables de py-words para Android. Las versiones están en
 [GitHub](https://github.com/nivaca/py-words-android/releases).
 
+## Sin publicar
+
+- `tools/update-py-words.py` actualiza el repositorio de F-Droid con un
+  Python 3.14 o posterior (el `python3` del sistema, o `python3.15`,
+  `python3.14`): lanzado por la publicación de py-words, con su Python
+  3.13, daba “tools/update.py needs Python 3.14 or later” y dejaba el
+  repositorio como estaba; nuevo `tests/test_update.py`.
+
 ## 2.27 — 2026-12-28
 
 - py-words 3.49, en lugar de la 3.48 ([sus

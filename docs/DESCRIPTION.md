@@ -236,7 +236,10 @@ Two things joined the release script. It writes the notes of each version for th
 until then they had stopped at 2.2, and F-Droid showed no "What's new". The notes of 2.3
 to 2.6 were written the same way, afterwards. And at the end of a release it runs the
 repository's `tools/update.py --publish`, so that F-Droid users get the new version too;
-if that fails, it only warns, since the release is already made.
+if that fails, it only warns, since the release is already made. That script needs Python
+3.14 or later, and the release of py-words 3.49 ran this one under its own 3.13, so the
+repository was left behind and had to be updated by hand; since then the step looks for a
+newer Python (the system's `python3`, or `python3.15`, `python3.14`).
 
 10. No cookie window
 --------------------
@@ -349,7 +352,8 @@ For the lower case, the same emulator with the web page: with 2.23, a touch on t
 box brought up the keyboard with Shift on, in capitals; with the change, in lower case.
 Typing *a*, *m*, then Shift and *a* gave "amA".
 
-The 28 tests of `tools/zenodo.py` pass (`python3 -m unittest tests/test_zenodo.py`). For the
+The 28 tests of `tools/zenodo.py` pass (`python3 -m unittest tests/test_zenodo.py`), and
+the 4 of `tests/test_update.py`, which choose that Python among stand-ins. For the
 deposit of 2.24, `collect` made the five files and checked the signatures with only the
 published key, and `upload --dry-run` showed the metadata and the description drawn from
 the README; after publishing, the MD5 sums that Zenodo gives for the five files matched the
