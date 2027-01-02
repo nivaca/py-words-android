@@ -1,0 +1,1 @@
+• py-words 3.52, en lugar de la 3.51 (sus cambios).
