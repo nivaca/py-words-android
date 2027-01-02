@@ -196,5 +196,5 @@ two icons. `docs/DESCRIPTION.md` tells how it was made.
 
 py-words for Android is free software, under the GNU General Public License, version 3 or
 later (`GPL-3.0-or-later`); see [LICENSE](LICENSE). py-words, which the app carries, has the
-same license; its data has the licenses listed in its own documentation. Chaquopy is under
+same licence; its data has the licences listed in its own documentation. Chaquopy is under
 the MIT License, and Python under the Python Software Foundation License.

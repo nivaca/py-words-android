@@ -19,7 +19,7 @@ py-words for Android is free software, under the GNU General Public License, ver
 later. It uses the Android framework, the Kotlin standard library (under the Apache License
 2.0) and Chaquopy (under the MIT License), which brings Python (under the Python Software
 Foundation License). The app carries py-words, under the same GPL, whose data has its own
-licenses, shown under "About" in its page.
+licences, shown under "About" in its page.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts and Humanities
 of the Universidad de los Andes, Bogotá, Colombia.
@@ -261,7 +261,7 @@ not wait for it, so nothing else changes, in either source.
 11. Lower case in the search box
 --------------------------------
 
-Every search began with a capital letter: the keyboard of Android capitalizes the start of
+Every search began with a capital letter: the keyboard of Android capitalises the start of
 a text field unless the field says otherwise, and the search box of py-words does not say
 so. Latin forms are looked up in lower case, so the capital was only a thing to undo. The
 fix is again in the app, not in py-words: when a page of py-words has loaded, the app runs
@@ -276,7 +276,7 @@ whoever wants one.
 All my public projects keep the source of each version on Zenodo, with a DOI, and this one
 did not yet. I took `tools/zenodo.py` from Wiktionary Reader as it is, with its 28 tests,
 and wrote `.zenodo.json` with the metadata: the author with ORCID and affiliation, the
-license, the keywords and the three languages (English, Spanish and Latin). The deposit is
+licence, the keywords and the three languages (English, Spanish and Latin). The deposit is
 only the source of the tag, as a `.zip` made by `git archive`, with its signature,
 `SHA256SUMS` with its signature, and the public key; the APK stays on GitHub. The `.zip`
 does not carry the contents of the `py-words/` submodule, which `git archive` leaves out,
